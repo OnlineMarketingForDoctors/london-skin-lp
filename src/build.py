@@ -202,5 +202,6 @@ for key, val in {
     out = out.replace(key, val)
 
 assert '—' not in out, 'Em dash found in output'
-(ROOT / 'index.html').write_text(out)
-print('Wrote index.html', len(out), 'bytes,', len(reviews), 'reviews')
+(ROOT / 'dermatology').mkdir(exist_ok=True)
+(ROOT / 'dermatology' / 'index.html').write_text(out)
+print('Wrote dermatology/index.html', len(out), 'bytes,', len(reviews), 'reviews')
