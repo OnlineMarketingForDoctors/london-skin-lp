@@ -21,6 +21,8 @@ from pages import dermatology, paediatric  # noqa: E402
 PAGES = [dermatology, paediatric]
 
 OLD = 'https://thelondonskinandhairclinic.com'
+# Online booking (Pabau). Every booking button on every page links here.
+BOOKING_URL = 'https://booking.pabau.com/LSAH/online-bookings/3733d0b3-6043-4146-83eb-f061dca430ac/service?category=88152'
 e = html.escape
 
 GLOGO = (SRC / 'data' / 'glogo.svg').read_text().strip()
@@ -142,6 +144,8 @@ def build(page):
     }.items():
         assert key in out, f'{page.SLUG}: {key} missing from template'
         out = out.replace(key, val)
+    out = out.replace('<!--BOOKING-->', html.escape(BOOKING_URL))
+    assert '<!--BOOKING-->' not in out and 'href="#book"' not in out, f'{page.SLUG}: booking link left over'
     assert '<!--' + 'REVIEWS' not in out
     assert '—' not in out, f'{page.SLUG}: em dash found in output'
     assert '<meta name="robots" content="noindex, nofollow"' in out, f'{page.SLUG}: robots noindex meta missing'

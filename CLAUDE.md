@@ -18,4 +18,5 @@
 - Styles: `assets/css/styles.css`. Scripts: `assets/js/main.js`. Images are WebP in `assets/img/` (large + `-sm` variants).
 - The build fails if an em dash appears in the output: copy must not use em dashes.
 - Before/after cards are placeholders until real patient photos (with consent) are supplied.
-- The booking form posts JSON to `data-endpoint` on the form when set; otherwise it opens a pre-filled email to the clinic.
+- Every booking button links to Pabau online booking (`BOOKING_URL` in `src/build.py`, written as `<!--BOOKING-->` in templates and `src/team.py`). Keep the link without `_gl` tracking parameters. The build fails if a booking link is left pointing at the page.
+- The form at the bottom (`#enquiry`) is for general questions from people not ready to book. It posts JSON to `data-endpoint` on the form when set; otherwise it opens a pre-filled email to the clinic.

@@ -125,6 +125,6 @@ def team_panel(i, t):
             f'            {letters}\n'
             f'            <p class="bio">{e(t["bio"])}</p>\n'
             f'            <ul class="team__focus" aria-label="Special interests">{focus}</ul>\n'
-            f'            <p class="team__ctas"><a class="btn btn--navy" href="#book" data-consultant="{e(t["name"])}">Book with {e(t["name"])}</a><a class="textlink" href="{t["href"]}">Full profile</a></p>\n'
+            f'            <p class="team__ctas"><a class="btn btn--navy" href="<!--BOOKING-->">Book with {e(t["name"])}</a><a class="textlink" href="{t["href"]}">Full profile</a></p>\n'
             f'          </div>\n'
             f'        </div>')

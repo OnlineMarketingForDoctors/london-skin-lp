@@ -245,7 +245,7 @@
     upd();
   }
 
-  /* ---------- Booking form ---------- */
+  /* ---------- Enquiry form (booking itself happens on Pabau) ---------- */
   const form = $('[data-book-form]');
   if (form) {
     const done = $('[data-book-done]');
@@ -255,6 +255,7 @@
       email: 'Enter an email address, like name@example.com',
       phone: 'Enter a phone number we can call you on',
       heard_about: 'Choose how you heard about us',
+      message: 'Enter your question',
     };
     const check = (el) => {
       const f = el.closest('.field'); if (!f) return true;
@@ -265,14 +266,10 @@
       el.setAttribute('aria-invalid', String(!ok));
       return ok;
     };
-    $$('input, select', form).forEach((el) => el.addEventListener('blur', () => { if (el.value) check(el); }));
-    // Pre-fill the message when a "Book with" consultant button is used
-    $$('[data-consultant]').forEach((a) => a.addEventListener('click', () => {
-      const m = $('#f-msg'); if (!m.value) m.value = `I would like to book with ${a.dataset.consultant}.`;
-    }));
+    $$('input, select, textarea', form).forEach((el) => el.addEventListener('blur', () => { if (el.value) check(el); }));
     form.addEventListener('submit', async (ev) => {
       ev.preventDefault();
-      const fields = $$('input:not([type=checkbox]), select', form);
+      const fields = $$('input:not([type=checkbox]), select, textarea', form);
       const bad = fields.filter((el) => !check(el));
       const consent = $('input[name=consent]', form);
       if (!consent.checked) { bad.push(consent); consent.closest('.consent').style.color = '#b03224'; } else consent.closest('.consent').style.color = '';
@@ -286,12 +283,12 @@
           if (!res.ok) throw new Error('Request failed');
         } else {
           const body = `Name: ${data.first_name} ${data.last_name}\nEmail: ${data.email}\nPhone: ${data.phone}\nHow did you hear about us: ${data.heard_about}\n\n${data.message || ''}`;
-          window.location.href = `mailto:${form.dataset.mailto}?subject=${encodeURIComponent(form.dataset.subject || 'Dermatology consultation request')}&body=${encodeURIComponent(body)}`;
+          window.location.href = `mailto:${form.dataset.mailto}?subject=${encodeURIComponent(form.dataset.subject || 'Website enquiry')}&body=${encodeURIComponent(body)}`;
         }
         form.hidden = true; done.hidden = false; done.focus();
       } catch (err) {
-        btn.disabled = false; btn.textContent = 'Book a consultation';
-        alert('Your request could not be sent. Please try again, or call us on 020 7183 4565.');
+        btn.disabled = false; btn.textContent = 'Send your question';
+        alert('Your question could not be sent. Please try again, or call us on 020 7183 4565.');
       }
     });
   }
