@@ -286,7 +286,7 @@
           if (!res.ok) throw new Error('Request failed');
         } else {
           const body = `Name: ${data.first_name} ${data.last_name}\nEmail: ${data.email}\nPhone: ${data.phone}\nHow did you hear about us: ${data.heard_about}\n\n${data.message || ''}`;
-          window.location.href = `mailto:${form.dataset.mailto}?subject=${encodeURIComponent('Dermatology consultation request')}&body=${encodeURIComponent(body)}`;
+          window.location.href = `mailto:${form.dataset.mailto}?subject=${encodeURIComponent(form.dataset.subject || 'Dermatology consultation request')}&body=${encodeURIComponent(body)}`;
         }
         form.hidden = true; done.hidden = false; done.focus();
       } catch (err) {

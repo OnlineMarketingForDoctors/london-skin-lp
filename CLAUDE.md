@@ -10,8 +10,11 @@
 
 ## Building the landing page
 - The site root `index.html` is a hand-written list of landing pages. Add a card there for every new landing page.
-- Each landing page lives in its own folder with a slug, e.g. `/dermatology/` is `dermatology/index.html`.
-- `dermatology/index.html` is generated. Edit `src/index.template.html` (markup) and `src/build.py` (reviews, treatments, FAQs, insurers) or `src/team.py` (the 23 consultant dermatologists, from the live Find a Dermatologist page), then run `python3 src/build.py` and commit the regenerated file.
+- Each landing page lives in its own folder with a slug: `/dermatology/` and `/paediatric-dermatology/`. These `index.html` files are generated: do not edit them by hand.
+- Per page: markup and copy in `src/<slug>.template.html`, data (reviews, consultants and their bios, treatments, before/after cases, FAQs) in `src/pages/<module>.py`. Shared rendering lives in `src/build.py`; all dermatologists are in `src/team.py` (pages pick and order them with `TEAM_IDS` and can override bios with `TEAM_OVERRIDES`).
+- To add a landing page: copy a template and a `src/pages/` module, set `SLUG`, add the module to `PAGES` in `src/build.py`, and add a card to the root `index.html`.
+- After any change run `python3 src/build.py` and commit the regenerated files.
+- The paediatric page lists the 11 dermatologists the live Find a Dermatologist page shows for "Child (Under 18)".
 - Styles: `assets/css/styles.css`. Scripts: `assets/js/main.js`. Images are WebP in `assets/img/` (large + `-sm` variants).
 - The build fails if an em dash appears in the output: copy must not use em dashes.
 - Before/after cards are placeholders until real patient photos (with consent) are supplied.
