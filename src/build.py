@@ -69,46 +69,10 @@ def ba_case(i, title, desc):
         </figure>'''
 
 
-# ---------- Consultants ----------
-team = [
-    dict(id='wade', name='Dr Martin Wade', role='Consultant Dermatologist and Medical Director', letters='BMed Sci, MB BS, FACD',
-         img='wade', bio='Australian-trained and on the GMC Specialist Register, Dr Wade trained with major Australian melanoma units and is highly experienced in diagnosing and treating skin cancer. He consults across all general dermatology, with special interests in acne, general skin health and cosmetic dermatology.',
-         focus=['Skin cancer', 'Acne', 'Moles', 'General dermatology'], href=f'{OLD}/dermatologist-dr-martin-wade/'),
-    dict(id='crawley', name='Dr Jennifer Crawley', role='Consultant Dermatologist', letters='MBChB, BSc, MRCP UK (Derm)',
-         img='crawley', bio='Dr Crawley holds an NHS consultant post at University College Hospital London and trained at St John’s Institute of Dermatology. Her interests include psoriasis, eczema, acne, rosacea, skin cancer, lumps and bumps and mole checks, and she performs minor surgery, biopsies and cryotherapy.',
-         focus=['Psoriasis', 'Eczema', 'Mole checks', 'Minor surgery'], href=f'{OLD}/dermatologist-dr-jennifer-crawley/'),
-    dict(id='mashayekhi', name='Dr Soudeh Mashayekhi', role='Consultant Dermatologist', letters='MBBS (Distinction), BSc, MRCP (Derm), PGCert (Research)',
-         img='mashayekhi', bio='A UK-trained consultant at West Hertfordshire Hospitals NHS Trust, Dr Mashayekhi manages acne, eczema, psoriasis, vitiligo, nail disease and urticaria. She has a specialist interest in severe skin disease that has not responded to first line treatments, and extensive experience in skin cancer checks.',
-         focus=['Severe skin disease', 'Vitiligo', 'Urticaria', 'Skin checks'], href=f'{OLD}/dr-soudeh-mashayekhi/'),
-    dict(id='clayton', name='Dr Nicola Clayton', role='Consultant Dermatologist', letters='MB, ChB, BSc, MRCP(UK) (Dermatology)',
-         img='clayton', bio='A British-trained consultant at West Middlesex University Hospital and Chelsea and Westminster Hospital, Dr Clayton treats a wide range of general dermatological diseases in adults. She has a special interest in hair loss and scalp conditions and takes time to understand each patient’s concerns.',
-         focus=['General dermatology', 'Scalp conditions', 'Hair loss'], href=f'{OLD}/dermatologist-dr-nicola-clayton/'),
-]
-
-
-def team_tab(i, t):
-    sel = 'true' if i == 0 else 'false'
-    tab = '' if i == 0 else ' tabindex="-1"'
-    return f'''        <button class="team__tab" type="button" role="tab" id="tt-{t['id']}" aria-controls="tp-{t['id']}" aria-selected="{sel}"{tab}>
-          <img src="/assets/img/team/{t['img']}.webp" alt="" width="62" height="62" loading="lazy" />
-          <span><strong>{e(t['name'])}</strong><span>{e(t['focus'][0])}, {e(t['focus'][1]).lower()}</span></span>
-        </button>'''
-
-
-def team_panel(i, t):
-    hidden = '' if i == 0 else ' hidden'
-    focus = ''.join(f'<li>{e(f)}</li>' for f in t['focus'])
-    return f'''        <div class="team__panel" role="tabpanel" id="tp-{t['id']}" aria-labelledby="tt-{t['id']}"{hidden}>
-          <figure class="team__photo"><img src="/assets/img/team/{t['img']}.webp" alt="Portrait of {e(t['name'])}" width="900" height="1125" loading="lazy" /></figure>
-          <div class="team__card">
-            <h3>{e(t['name'])}</h3>
-            <p class="team__role">{e(t['role'])}</p>
-            <p class="team__letters">{e(t['letters'])}</p>
-            <p class="bio">{e(t['bio'])}</p>
-            <ul class="team__focus" aria-label="Special interests">{focus}</ul>
-            <p style="margin-top: 22px; display:flex; gap:18px; flex-wrap:wrap; align-items:center"><a class="btn btn--navy" href="#book" data-consultant="{e(t['name'])}">Book with {e(t['name'])}</a><a class="textlink" href="{t['href']}">Full profile</a></p>
-          </div>
-        </div>'''
+# ---------- Consultants (see src/team.py) ----------
+import sys
+sys.path.insert(0, str(SRC))
+from team import team, team_tab, team_panel  # noqa: E402
 
 
 # ---------- Treatments ----------
@@ -190,6 +154,7 @@ for key, val in {
     '<!--REVIEWS-->': '\n'.join(cards),
     '<!--BA-->': '\n'.join(ba_case(i, *c) for i, c in enumerate(ba_cases)),
     '<!--TEAMTABS-->': '\n'.join(team_tab(i, t) for i, t in enumerate(team)),
+    '<!--TEAMCOUNT-->': str(len(team)),
     '<!--TEAMPANELS-->': '\n'.join(team_panel(i, t) for i, t in enumerate(team)),
     '<!--TREAT-->': '\n'.join(treat_item(i, t) for i, t in enumerate(treatments)),
     '<!--INSURERS-->': ins_html.rstrip('\n'),

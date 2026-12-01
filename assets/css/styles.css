@@ -817,3 +817,59 @@ address { font-style: normal; }
   .tile h3, .tile--xl h3 { font-size: 1.15rem; color: var(--navy); }
   .tile p, .tile:hover p, .tile:focus-visible p { max-height: none; opacity: 1; margin-top: 4px; font-size: 0.88rem; line-height: 1.45; color: var(--muted); }
 }
+
+/* Mobile: hide the round building image beside the map */
+@media (max-width: 820px) { .visit__sat { display: none; } }
+
+/* ==========================================================
+   CONSULTANTS: full directory in a scrollable list
+   ========================================================== */
+.team__stage { align-items: start; }
+.team__count { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 14px; padding: 0 6px; }
+.team__count strong { font-family: var(--display); font-size: 1.15rem; color: var(--navy); }
+.team__hint { font-size: 0.85rem; font-weight: 700; color: var(--amber-deep); display: inline-flex; align-items: center; gap: 6px; transition: opacity 0.4s; }
+.team__hint::after { content: ''; width: 10px; height: 10px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-3px); animation: hintBob 1.6s var(--ease) infinite; }
+.team__hint.is-done { opacity: 0; }
+@keyframes hintBob { 50% { translate: 0 4px; } }
+.team__scroller {
+  max-height: 600px; overflow-y: auto; scroll-behavior: smooth;
+  padding: 6px 10px 6px 4px; margin: 0 -10px 0 -4px;
+  scrollbar-width: thin; scrollbar-color: var(--amber) transparent;
+  --fade-top: 0px; --fade-bottom: 56px;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 var(--fade-top), #000 calc(100% - var(--fade-bottom)), transparent 100%);
+          mask-image: linear-gradient(180deg, transparent 0, #000 var(--fade-top), #000 calc(100% - var(--fade-bottom)), transparent 100%);
+}
+.team__scroller.is-scrolled { --fade-top: 40px; }
+.team__scroller.is-end { --fade-bottom: 0px; }
+.team__scroller::-webkit-scrollbar { width: 6px; }
+.team__scroller::-webkit-scrollbar-thumb { background: var(--amber); border-radius: 6px; }
+.team__scroller::-webkit-scrollbar-track { background: transparent; }
+.team__tabs { gap: 8px; }
+.team__tab { padding: 10px 16px 10px 10px; }
+.team__tab img, .team__tab .team__init { width: 54px; height: 54px; }
+.team__init {
+  border-radius: 50%; flex: none; display: grid; place-items: center;
+  background: var(--grad-navy); color: var(--white); font-family: var(--display); font-weight: 700; font-size: 1.1rem;
+}
+.team__photo .team__init--lg { width: 100%; height: 100%; border-radius: 0; font-size: 5rem; display: grid; place-items: center; background: radial-gradient(120% 90% at 30% 20%, #3a5f86 0%, #1b365d 55%, #0f2340 100%); }
+.team__ctas { margin-top: 22px; display: flex; gap: 18px; flex-wrap: wrap; align-items: center; }
+.team__ctas .btn { white-space: normal; text-align: center; }
+.team__panel { position: sticky; top: 110px; }
+
+@media (max-width: 1060px) {
+  .team__count { padding: 0; }
+  .team__hint { display: none; }
+  .team__scroller {
+    max-height: none; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory;
+    padding: 6px var(--gutter) 14px; margin: 0 calc(var(--gutter) * -1);
+    -webkit-mask-image: none; mask-image: none; scrollbar-width: none;
+  }
+  .team__scroller::-webkit-scrollbar { display: none; }
+  .team__tabs, .team__tabs[role] { display: flex; grid-template-columns: none; gap: 10px; width: max-content; }
+  .team__tab { flex-direction: column; text-align: center; width: 112px; padding: 12px 8px; scroll-snap-align: start; gap: 8px; }
+  .team__tab img, .team__tab .team__init { width: 64px; height: 64px; }
+  .team__tab > span > span { display: none; }
+  .team__tab strong { font-size: 0.92rem; }
+  .team__panel { position: static; }
+}
+.team__tab .team__init { color: var(--white); font-size: 1.05rem; font-weight: 700; }

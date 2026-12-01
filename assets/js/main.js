@@ -176,7 +176,33 @@
     });
   };
   const team = $('[data-team]');
-  if (team) tabs(team, '.team__tab');
+  if (team) {
+    const scroller = $('[data-team-scroller]', team), hint = $('[data-team-hint]', team);
+    // Keep the selected dermatologist visible inside the list without moving the page
+    tabs(team, '.team__tab', (panel) => {
+      const tab = document.getElementById(panel.getAttribute('aria-labelledby'));
+      if (!scroller || !tab) return;
+      const s = scroller.getBoundingClientRect(), r = tab.getBoundingClientRect();
+      if (scroller.scrollHeight > scroller.clientHeight + 2) {
+        if (r.top < s.top + 30 || r.bottom > s.bottom - 50) scroller.scrollTop += r.top - s.top - s.height / 2 + r.height / 2;
+      } else if (r.left < s.left || r.right > s.right) {
+        scroller.scrollLeft += r.left - s.left - s.width / 2 + r.width / 2;
+      }
+    });
+    if (scroller) {
+      const edges = () => {
+        const v = scroller.scrollHeight > scroller.clientHeight + 2;
+        const pos = v ? scroller.scrollTop : scroller.scrollLeft;
+        const max = v ? scroller.scrollHeight - scroller.clientHeight : scroller.scrollWidth - scroller.clientWidth;
+        scroller.classList.toggle('is-scrolled', pos > 4);
+        scroller.classList.toggle('is-end', pos >= max - 4);
+        if (hint && pos > 40) hint.classList.add('is-done');
+      };
+      scroller.addEventListener('scroll', edges, { passive: true });
+      window.addEventListener('resize', edges);
+      edges();
+    }
+  }
   const ft = $('[data-ftabs]');
   if (ft) tabs(ft, '[role=tab]');
 
