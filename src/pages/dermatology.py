@@ -9,14 +9,6 @@ REVIEWS = ['Marriiia DeeStar', 'Catherine Marks', 'Daniel Coelho', 'Peter Symond
 TEAM_IDS = None
 TEAM_OVERRIDES = {}
 
-BA_CASES = [
-    ('Adult acne', 'Case photos and description to be added'),
-    ('Rosacea', 'Case photos and description to be added'),
-    ('Psoriasis', 'Case photos and description to be added'),
-    ('Eczema', 'Case photos and description to be added'),
-    ('Pigmentation', 'Case photos and description to be added'),
-    ('Keloid scar', 'Case photos and description to be added'),
-]
 P = '/assets/img/photos'
 A = '/assets/img/ai'
 TREATMENTS = [

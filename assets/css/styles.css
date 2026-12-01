@@ -889,3 +889,6 @@ div.tile { cursor: default; }
 .book__embed iframe { display: block; width: 100%; min-height: 0; }
 .book__call { margin-top: 18px; color: var(--muted); }
 .book__form { display: flex; flex-direction: column; }
+
+/* Intro and conditions share a background, so do not double the section spacing between them */
+.intro + .cond { padding-top: 0; }
