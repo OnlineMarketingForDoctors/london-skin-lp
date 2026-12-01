@@ -9,7 +9,7 @@
 - Do not add a `robots.txt` that disallows crawling: it would stop crawlers from seeing the noindex signals. Do not add a sitemap.
 
 ## Tracking
-- Every page (the index and each landing page template) has the Google Tag Manager snippet for `GTM-PTM7J395` immediately after `<head>`. New pages must include it; the build fails if a landing page is missing it.
+- Every page (the index, `/thank-you/` and each landing page template) has the Google Tag Manager snippet for `GTM-PTM7J395` immediately after `<head>`. New pages must include it; the build fails if a landing page is missing it.
 
 ## Building the landing page
 - The site root `index.html` is a hand-written list of landing pages. Add a card there for every new landing page.
@@ -24,4 +24,5 @@
 - No prescription medicines on landing pages, including in reviews (reviews must stay verbatim, so leave out any that mention medicines). The build fails on terms such as isotretinoin, steroid, biologic, prescription, dispensary, medication, ointment or injection (see `BANNED` in `src/build.py`).
 - Before/after cards are placeholders until real patient photos (with consent) are supplied.
 - Every booking button links to Pabau online booking (`BOOKING_URL` in `src/build.py`, written as `<!--BOOKING-->` in templates and `src/team.py`). Keep the link without `_gl` tracking parameters. The build fails if a booking link is left pointing at the page.
+- `/thank-you/` (`thank-you/index.html`, hand-written) is the confirmation page for the enquiry form. It is not linked from the index and no redirect is set up yet: to use it, send the visitor there after a successful submission in `assets/js/main.js`.
 - The form at the bottom (`#enquiry`) is for general questions from people not ready to book. It posts JSON to `data-endpoint` on the form when set; otherwise it opens a pre-filled email to the clinic.
