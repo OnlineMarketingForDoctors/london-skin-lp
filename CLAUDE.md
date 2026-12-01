@@ -8,6 +8,9 @@
 - Every HTML page must also include `<meta name="robots" content="noindex, nofollow">` in `<head>`.
 - Do not add a `robots.txt` that disallows crawling: it would stop crawlers from seeing the noindex signals. Do not add a sitemap.
 
+## Tracking
+- Every page (the index and each landing page template) has the Google Tag Manager snippet for `GTM-PTM7J395` immediately after `<head>`. New pages must include it; the build fails if a landing page is missing it.
+
 ## Building the landing page
 - The site root `index.html` is a hand-written list of landing pages. Add a card there for every new landing page.
 - Each landing page lives in its own folder with a slug: `/dermatology/` and `/paediatric-dermatology/`. These `index.html` files are generated: do not edit them by hand.

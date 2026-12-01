@@ -157,6 +157,7 @@ def build(page):
     assert not found, f'{page.SLUG}: prescription medicine wording found: {found}'
     assert '—' not in out, f'{page.SLUG}: em dash found in output'
     assert '<meta name="robots" content="noindex, nofollow"' in out, f'{page.SLUG}: robots noindex meta missing'
+    assert out.startswith('<!doctype html>') and '<head>\n  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PTM7J395"></script>' in out, f'{page.SLUG}: Google Tag Manager snippet must come straight after <head>'
     dest = ROOT / page.SLUG
     dest.mkdir(exist_ok=True)
     (dest / 'index.html').write_text(out)
