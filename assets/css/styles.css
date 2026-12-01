@@ -878,3 +878,7 @@ address { font-style: normal; }
 .why__bg, .quote__bg, .visit__bg { inset: -22% 0; }
 
 .book__cta { margin-top: 22px; align-self: flex-start; }
+
+/* Condition chips and tiles are information only (no links to the main site) */
+.chips span { padding: 8px 16px; border-radius: 999px; background: var(--ice); color: var(--navy); font-weight: 600; font-size: 0.92rem; border: 1px solid var(--mist); }
+div.tile { cursor: default; }

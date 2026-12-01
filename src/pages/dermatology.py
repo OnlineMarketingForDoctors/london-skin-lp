@@ -3,7 +3,7 @@ SLUG = 'dermatology'
 OLD = 'https://thelondonskinandhairclinic.com'
 
 # Google reviews to show, in order (names from src/data/reviews.json)
-REVIEWS = ['Tree Tops', 'Marriiia DeeStar', 'Thao Le', 'Truth Prevails', 'Claudia Bragman', 'Catherine Marks', 'Daniel Coelho', 'Hannah Thornton', 'Peter Symonds', 'Jahangir Ahmed', 'T D', 'Juliet Ingram', 'Jas Jandu', 'David Cannon', 'Luke Fry', 'Merymelek', 'Natacha McManus', 'Jordan Bertulis', 'Izzy Karran']
+REVIEWS = ['Marriiia DeeStar', 'Catherine Marks', 'Daniel Coelho', 'Peter Symonds', 'Jahangir Ahmed', 'T D', 'Juliet Ingram', 'Jas Jandu', 'David Cannon', 'Luke Fry', 'Merymelek', 'Natacha McManus', 'Jordan Bertulis', 'Izzy Karran']
 
 # All 23 dermatologists, in the order of src/team.py
 TEAM_IDS = None
@@ -25,8 +25,8 @@ TREATMENTS = [
     ('Skin surgery and lesion removal', 'Cysts, moles and skin cancers such as BCC are removed in our own surgical theatre, with careful attention to scarring.', f'{P}/surgery-room.webp', f'{P}/surgery-sm.webp', 'The clinic’s surgical theatre'),
     ('Cryotherapy', 'Liquid nitrogen freezing for warts, seborrhoeic keratoses and pre-cancerous sun damage, usually completed in minutes.', f'{P}/cryo.webp', f'{P}/cryo-smile-sm.webp', 'A dermatologist treating a patient with cryotherapy'),
     ('Phototherapy', 'Narrowband UVB light treatment in our full-body cabinet for psoriasis, eczema, vitiligo and other inflammatory skin conditions.', f'{P}/phototherapy-booth.webp', f'{A}/psoriasis-sm.webp', 'A patient in the phototherapy cabinet'),
-    ('Photodynamic therapy', 'A light-activated cream treats actinic keratoses and some superficial skin cancers without surgery.', f'{P}/phototherapy-laser.webp', f'{A}/skin-macro-sm.webp', 'A clinician delivering light treatment to a patient’s arm'),
-    ('Acne treatment and isotretinoin', 'Prescription plans for adult and hormonal acne, including consultant-supervised isotretinoin (Roaccutane) and light-based options.', f'{A}/acne-mirror.webp', f'{A}/blog-hormonal-acne.webp', 'A woman checking her skin in a mirror'),
+    ('Photodynamic therapy', 'A light-based treatment for actinic keratoses and some superficial skin cancers, without surgery.', f'{P}/phototherapy-laser.webp', f'{A}/skin-macro-sm.webp', 'A clinician delivering light treatment to a patient’s arm'),
+    ('Acne treatment', 'Personalised treatment plans for adult and hormonal acne, with light-based options and advice to reduce scarring.', f'{A}/acne-mirror.webp', f'{A}/blog-hormonal-acne.webp', 'A woman checking her skin in a mirror'),
     ('Patch and allergy testing', 'Patch testing identifies the triggers behind contact dermatitis, so you know exactly what to avoid.', f'{P}/skin-exam-arm.webp', f'{A}/urticaria-sm.webp', 'A dermatologist examining a patient’s forearm'),
 ]
 
@@ -37,9 +37,9 @@ FAQS = [
     ('How quickly can I get a dermatologist appointment?',
      'We offer appointments Monday to Saturday, including lunchtimes and evenings. If you are self-paying and happy to see any of our dermatologists, we can often book you in within a few days. Seeing a specific dermatologist or using insurance can take a little longer.', None),
     ('How much does a private dermatology consultation cost?',
-     'A new patient consultation for a skin condition is £300, and a follow-up is £255. Tests, procedures and prescribed medication are charged separately, and we will always explain any costs before they happen.', ('View the full fee guide', f'{OLD}/fee-guide/')),
+     'A new patient consultation for a skin condition is £300, and a follow-up is £255. Tests and procedures are charged separately, and we will always explain any costs before they happen.', None),
     ('Can you bill my private health insurer directly?',
-     'Yes. With a valid membership number and authorisation code from one of our approved insurers, we bill them directly. Without an authorisation code, you pay on the day and we give you an itemised invoice to claim back.', ('Read the insured patient guide', f'{OLD}/insured-patient-guide/')),
+     'Yes. With a valid membership number and authorisation code from one of our approved insurers, we bill them directly. Without an authorisation code, you pay on the day and we give you an itemised invoice to claim back.', None),
     ('What happens during a dermatologist consultation?',
      'Your dermatologist reviews your medical history, asks about your symptoms and examines your skin. They may suggest tests such as swabs, blood tests or a skin biopsy. Most patients leave with a diagnosis or a clear plan, and are invited back to check how treatment is working.', None),
     ('Can I have a procedure on the same day as my consultation?',

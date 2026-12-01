@@ -6,8 +6,8 @@ OLD = 'https://thelondonskinandhairclinic.com'
 # then reviews about feeling at ease, quick appointments and clear explanations.
 REVIEWS = [
     'Jas Jandu', 'Alexandra Hesse', 'Marriiia DeeStar', 'Izzy Karran', 'T D', 'Jordan Bertulis',
-    'Jahangir Ahmed', 'Hannah Thornton', 'Truth Prevails', 'Tree Tops', 'Daniel Coelho', 'David Cannon',
-    'Claudia Bragman', 'Juliet Ingram', 'Thao Le', 'Natacha McManus', 'Merymelek',
+    'Jahangir Ahmed', 'Daniel Coelho', 'David Cannon',
+    'Juliet Ingram', 'Natacha McManus', 'Merymelek',
 ]
 
 # The 11 dermatologists the live directory lists for "Child (Under 18)"
@@ -63,11 +63,11 @@ BA_CASES = [
 P = '/assets/img/photos'
 A = '/assets/img/ai'
 TREATMENTS = [
-    ('Eczema care plans', 'Step-by-step plans with emollients, prescription creams and wet wrap techniques, plus advanced treatment for severe eczema that has not settled.', f'{A}/p-emollient.webp', f'{A}/p-baby-eczema-sm.webp', 'A parent smoothing cream onto a child’s arm'),
+    ('Eczema care plans', 'Step-by-step plans with emollients, skin care routines and wet wrap techniques, plus advanced treatment for severe eczema that has not settled.', f'{A}/p-emollient.webp', f'{A}/p-baby-eczema-sm.webp', 'A parent smoothing cream onto a child’s arm'),
     ('Patch and allergy testing', 'Testing finds the triggers behind contact dermatitis and allergic rashes, so you know exactly what to avoid at home and at school.', f'{A}/q-patch-test.webp', f'{A}/q-child-hives-sm.webp', 'A dermatologist placing patch test strips on a boy’s back while his mother holds his hand'),
-    ('Warts and molluscum treatment', 'Many cases clear on their own. When they spread or cause discomfort, we offer gentle options including creams and cryotherapy.', f'{A}/p-warts.webp', f'{A}/p-molluscum-sm.webp', 'A child’s hand resting in a parent’s palm'),
+    ('Warts and molluscum treatment', 'Many cases clear on their own. When they spread or cause discomfort, we offer gentle options such as cryotherapy.', f'{A}/p-warts.webp', f'{A}/p-molluscum-sm.webp', 'A child’s hand resting in a parent’s palm'),
     ('Birthmarks and haemangiomas', 'Early assessment of infantile haemangiomas and other birthmarks, with treatment and close monitoring when it is needed.', f'{A}/p-haemangioma.webp', f'{P}/baby-exam-sm.webp', 'A smiling baby lying on a blanket'),
-    ('Teenage acne and isotretinoin', 'Prescription plans for teenage acne, including consultant-supervised isotretinoin (Roaccutane) for severe or scarring acne.', f'{A}/p-teen-acne.webp', f'{A}/q-teen-exam-sm.webp', 'A teenage boy looking at his phone'),
+    ('Teenage acne treatment', 'Treatment plans for teenage acne, started early to clear breakouts and reduce the risk of scarring.', f'{A}/p-teen-acne.webp', f'{A}/q-teen-exam-sm.webp', 'A teenage boy looking at his phone'),
     ('Hair loss and scalp conditions', 'Diagnosis and treatment for alopecia areata, scalp ringworm and flaky scalp, by dermatologists who specialise in hair.', f'{A}/p-alopecia.webp', f'{P}/child-scope-sm.webp', 'A mother gently parting her daughter’s hair'),
     ('Skin biopsy and minor procedures', 'When a sample or removal is needed, it is carried out under local anaesthetic in our own treatment rooms, with a calm, unhurried approach.', f'{P}/surgery-room.webp', f'{A}/pathology-sm.webp', 'The clinic’s treatment room'),
 ]
@@ -82,9 +82,9 @@ FAQS = [
     ('How quickly can my child be seen?',
      'We offer appointments Monday to Saturday, including evenings, so you can often avoid missing school. If you are self-paying and happy to see any of our dermatologists, we can often book you in within a few days.', None),
     ('How much does a paediatric dermatology consultation cost?',
-     'A new patient consultation for a skin condition is £300, and a follow-up is £255. Tests, procedures and prescribed medication are charged separately, and we will always explain any costs first.', ('View the full fee guide', f'{OLD}/fee-guide/')),
+     'A new patient consultation for a skin condition is £300, and a follow-up is £255. Tests and procedures are charged separately, and we will always explain any costs first.', None),
     ('Can you bill our family health insurance?',
-     'Yes. If your child is covered by one of our approved insurers, we bill them directly with a valid membership number and authorisation code. Without an authorisation code, you pay on the day and we give you an itemised invoice to claim back.', ('Read the insured patient guide', f'{OLD}/insured-patient-guide/')),
+     'Yes. If your child is covered by one of our approved insurers, we bill them directly with a valid membership number and authorisation code. Without an authorisation code, you pay on the day and we give you an itemised invoice to claim back.', None),
     ('Do you offer video consultations for children?',
      'Yes. Many of our dermatologists offer video consultations, which can work well for follow-ups. A face to face visit is best when your child’s skin needs a close examination.', None),
     ('I am looking for a paediatric dermatologist near me. Where are you?',

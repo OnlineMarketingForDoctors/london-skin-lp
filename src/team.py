@@ -39,7 +39,7 @@ team = [
          bio='A UK-trained consultant at Homerton Hospital, Dr Mann treats adults with acne, eczema, psoriasis, rosacea and hidradenitis suppurativa, and has extensive experience in mole checks and removing benign and cancerous moles.',
          focus=['Acne', 'Hidradenitis', 'Psoriasis', 'Mole removal']),
     dict(id='gnanappiragasam', name='Dr Dushyanth Gnanappiragasam', role=CD, letters='', img='dushyanth-gnanappiragasam', href=D('dr-dushyanth-gnanappiragasam'),
-         bio='Dr Gnanappiragasam leads the skin cancer MDT clinic at Imperial College Healthcare NHS Trust. He covers general dermatology, hair conditions and skin cancer, and performs biopsies, excisions, cyst removal, steroid injections and cryotherapy.',
+         bio='Dr Gnanappiragasam leads the skin cancer MDT clinic at Imperial College Healthcare NHS Trust. He covers general dermatology, hair conditions and skin cancer, and performs biopsies, excisions, cyst removal and cryotherapy.',
          focus=['Skin cancer', 'Acne and rosacea', 'Skin surgery', 'Hair conditions']),
     dict(id='raichura', name='Dr Shyamal Raichura', role=CD, letters='MBChB, BSc, PGCClinEd, MRCP (UK) Derm', img='shyamal-raichura', href=D('dr-shyamal-raichura'),
          bio='Dr Raichura sees adults of all skin colours for all skin conditions, with a special interest in detecting and treating skin cancer, including advanced skin cancer surgery. He also treats acne, rosacea, eczema and psoriasis.',
@@ -66,10 +66,10 @@ team = [
          bio='Skin cancer and education lead at Queen’s Hospital, Barking, Havering and Redbridge, Dr Bhat has more than 15 years of dermatology experience and special interests in skin cancer and skin allergy.',
          focus=['Skin cancer', 'Skin allergy', 'General dermatology']),
     dict(id='alhajjar', name='Dr Randa Al Hajjar', role=CD, letters='MBBS, BSc, MRCP (Derm)', img='randa-alhajjar', href=D('dr-randa-alhajjar'),
-         bio='A consultant at London North West University Healthcare NHS Trust, Dr Al Hajjar runs a specialist biologics clinic for severe psoriasis and eczema, with interests in skin cancer, acne and rosacea.',
-         focus=['Biologics', 'Severe psoriasis', 'Eczema', 'Skin cancer']),
+         bio='A consultant at London North West University Healthcare NHS Trust, Dr Al Hajjar runs a specialist clinic for severe psoriasis and eczema, with interests in skin cancer, acne and rosacea.',
+         focus=['Severe psoriasis', 'Eczema', 'Skin cancer', 'Acne']),
     dict(id='mohandas', name='Dr Padma Mohandas', role=CD, letters='MBBS, MRCP, MRCGP, MSc', img='padma-mohandas', href=D('dermatologist-dr-padma-mohandas'),
-         bio='Based at Barts Health, Dr Mohandas has a special interest in inflammatory skin conditions such as acne, eczema, psoriasis and hidradenitis, and in the psychological effects of skin disease. She is part of a team running trials of new biologic therapies.',
+         bio='Based at Barts Health, Dr Mohandas has a special interest in inflammatory skin conditions such as acne, eczema, psoriasis and hidradenitis, and in the psychological effects of skin disease. She is part of a team running clinical trials of new treatments for skin disease.',
          focus=['Inflammatory skin', 'Psychodermatology', 'Hidradenitis']),
     dict(id='dyche', name='Dr Jacqueline Dyche', role=CD, letters='MBChB, DTM&H, FRCP', img='jacqueline-dyche', href=D('dermatologist-dr-jacqueline-dyche'),
          bio='A consultant at West Hertfordshire Hospitals NHS Trust, Dr Dyche sees adults with eczema, psoriasis, rosacea, acne, urticaria, genital dermatoses, mole checks and skin cancer, and performs cryotherapy, biopsies and lesion removal.',
@@ -125,6 +125,6 @@ def team_panel(i, t):
             f'            {letters}\n'
             f'            <p class="bio">{e(t["bio"])}</p>\n'
             f'            <ul class="team__focus" aria-label="Special interests">{focus}</ul>\n'
-            f'            <p class="team__ctas"><a class="btn btn--navy" href="<!--BOOKING-->">Book with {e(t["name"])}</a><a class="textlink" href="{t["href"]}">Full profile</a></p>\n'
+            f'            <p class="team__ctas"><a class="btn btn--navy" href="<!--BOOKING-->">Book with {e(t["name"])}</a></p>\n'
             f'          </div>\n'
             f'        </div>')

@@ -17,6 +17,8 @@
 - The paediatric page lists the 11 dermatologists the live Find a Dermatologist page shows for "Child (Under 18)".
 - Styles: `assets/css/styles.css`. Scripts: `assets/js/main.js`. Images are WebP in `assets/img/` (large + `-sm` variants).
 - The build fails if an em dash appears in the output: copy must not use em dashes.
+- No links to the main website (thelondonskinandhairclinic.com) on landing pages: condition tiles and chips are information only, and consultants have no profile links. The build fails if the domain appears.
+- No prescription medicines on landing pages, including in reviews (reviews must stay verbatim, so leave out any that mention medicines). The build fails on terms such as isotretinoin, steroid, biologic, prescription, dispensary, medication, ointment or injection (see `BANNED` in `src/build.py`).
 - Before/after cards are placeholders until real patient photos (with consent) are supplied.
 - Every booking button links to Pabau online booking (`BOOKING_URL` in `src/build.py`, written as `<!--BOOKING-->` in templates and `src/team.py`). Keep the link without `_gl` tracking parameters. The build fails if a booking link is left pointing at the page.
 - The form at the bottom (`#enquiry`) is for general questions from people not ready to book. It posts JSON to `data-endpoint` on the form when set; otherwise it opens a pre-filled email to the clinic.

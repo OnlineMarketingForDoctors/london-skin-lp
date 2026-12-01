@@ -28,6 +28,11 @@ e = html.escape
 GLOGO = (SRC / 'data' / 'glogo.svg').read_text().strip()
 REVIEWS = {r['name']: r for r in json.loads((SRC / 'data' / 'reviews.json').read_text())}
 
+# Prescription medicines must not be mentioned on the landing pages (including in reviews)
+import re  # noqa: E402
+BANNED = re.compile(r'isotretinoin|roaccutane|steroid|biologic|prescri|dispensary|propranolol|botox|botulinum|minoxidil|finasteride|dutasteride|'
+                    r'methotrexate|ciclosporin|dupilumab|jak inhibitor|retinoid|tretinoin|spironolactone|antibiotic|\bmedications?\b|\bointments?\b|\binjections?\b', re.I)
+
 
 def glogo(size, label=None):
     attrs = f' width="{size}" height="{size}"'
@@ -147,6 +152,9 @@ def build(page):
     out = out.replace('<!--BOOKING-->', html.escape(BOOKING_URL))
     assert '<!--BOOKING-->' not in out and 'href="#book"' not in out, f'{page.SLUG}: booking link left over'
     assert '<!--' + 'REVIEWS' not in out
+    assert 'thelondonskinandhairclinic.com' not in out, f'{page.SLUG}: link to the main website found'
+    found = sorted(set(m.lower() for m in BANNED.findall(out)))
+    assert not found, f'{page.SLUG}: prescription medicine wording found: {found}'
     assert '—' not in out, f'{page.SLUG}: em dash found in output'
     assert '<meta name="robots" content="noindex, nofollow"' in out, f'{page.SLUG}: robots noindex meta missing'
     dest = ROOT / page.SLUG
