@@ -51,15 +51,6 @@ TEAM_OVERRIDES = {
         focus=['Hair loss', 'Young people', 'Psychodermatology']),
 }
 
-BA_CASES = [
-    ('Childhood eczema', 'Case photos and description to be added'),
-    ('Molluscum', 'Case photos and description to be added'),
-    ('Warts', 'Case photos and description to be added'),
-    ('Infantile haemangioma', 'Case photos and description to be added'),
-    ('Teenage acne', 'Case photos and description to be added'),
-    ('Alopecia areata', 'Case photos and description to be added'),
-]
-
 P = '/assets/img/photos'
 A = '/assets/img/ai'
 TREATMENTS = [

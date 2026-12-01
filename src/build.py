@@ -63,23 +63,6 @@ def reviews_html(names):
     return '\n'.join([review_card(r) for r in picked] + [review_card(r, dup=True) for r in picked])
 
 
-# ---------- Before and after placeholders ----------
-CAM = '<svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true"><path d="M4 8.5A2.5 2.5 0 016.5 6h1.7l1.3-2h5l1.3 2h1.7A2.5 2.5 0 0120 8.5v8a2.5 2.5 0 01-2.5 2.5h-11A2.5 2.5 0 014 16.5z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12.5" r="3.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>'
-
-
-def ba_case(i, title, desc):
-    return f'''        <figure class="bacase reveal" style="--d:{i % 3}">
-          <div class="bacomp" data-bacomp>
-            <div class="bacomp__img"><div class="ph ph--before">{CAM}<strong>Before</strong><small>Patient photo coming soon</small></div></div>
-            <div class="bacomp__img bacomp__after"><div class="ph ph--after">{CAM}<strong>After</strong><small>Patient photo coming soon</small></div></div>
-            <span class="bacomp__tag bacomp__tag--b">Before</span><span class="bacomp__tag bacomp__tag--a">After</span>
-            <span class="bacomp__line" aria-hidden="true"><span class="bacomp__knob"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
-            <input type="range" min="0" max="100" value="50" aria-label="Reveal the after photo for {e(title).lower()}" />
-          </div>
-          <figcaption><strong>{e(title)}</strong><span>{e(desc)}</span></figcaption>
-        </figure>'''
-
-
 # ---------- Consultants ----------
 def team_for(page):
     """The page's consultants, in its order, with any page-specific bio or interests."""
@@ -136,7 +119,6 @@ def build(page):
     out = (SRC / f'{page.SLUG}.template.html').read_text()
     for key, val in {
         '<!--REVIEWS-->': reviews_html(page.REVIEWS),
-        '<!--BA-->': '\n'.join(ba_case(i, *c) for i, c in enumerate(page.BA_CASES)),
         '<!--TEAMTABS-->': '\n'.join(team_tab(i, t) for i, t in enumerate(team)),
         '<!--TEAMCOUNT-->': str(len(team)),
         '<!--TEAMPANELS-->': '\n'.join(team_panel(i, t) for i, t in enumerate(team)),

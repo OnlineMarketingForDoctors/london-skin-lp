@@ -121,39 +121,6 @@
   modal.addEventListener('click', (ev) => { if (ev.target === modal) modal.close(); });
   modal.addEventListener('close', () => ticker.classList.remove('is-paused'));
 
-  /* ---------- Before and after ---------- */
-  $$('[data-bacomp]').forEach((c) => {
-    const r = $('input', c);
-    const set = () => c.style.setProperty('--pos', r.value + '%');
-    r.addEventListener('input', set);
-    set();
-  });
-  const baTrack = $('[data-ba-track]');
-  if (baTrack) {
-    const prev = $('[data-ba-prev]'), next = $('[data-ba-next]');
-    let idx = 0;
-    const perView = () => (innerWidth <= 640 ? 1 : innerWidth <= 1000 ? 2 : 3);
-    const update = () => {
-      const items = baTrack.children, max = Math.max(0, items.length - perView());
-      idx = Math.min(Math.max(idx, 0), max);
-      const gap = parseFloat(getComputedStyle(baTrack).gap) || 0;
-      const w = items[0].getBoundingClientRect().width + gap;
-      baTrack.style.transform = `translateX(${-idx * w}px)`;
-      prev.disabled = idx === 0; next.disabled = idx === max;
-    };
-    prev.addEventListener('click', () => { idx -= perView(); update(); });
-    next.addEventListener('click', () => { idx += perView(); update(); });
-    window.addEventListener('resize', update);
-    // swipe on touch
-    let sx = null;
-    baTrack.addEventListener('touchstart', (ev) => { if (ev.target.type !== 'range') sx = ev.touches[0].clientX; }, { passive: true });
-    baTrack.addEventListener('touchend', (ev) => {
-      if (sx === null) return; const dx = ev.changedTouches[0].clientX - sx; sx = null;
-      if (Math.abs(dx) > 50) { idx += dx < 0 ? 1 : -1; update(); }
-    });
-    update();
-  }
-
   /* ---------- Tabs (consultants and fees) ---------- */
   const tabs = (root, tabSel, onShow) => {
     const list = $$(tabSel, root);
