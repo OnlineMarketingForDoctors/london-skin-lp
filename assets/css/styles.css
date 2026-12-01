@@ -882,3 +882,10 @@ address { font-style: normal; }
 /* Condition chips and tiles are information only (no links to the main site) */
 .chips span { padding: 8px 16px; border-radius: 999px; background: var(--ice); color: var(--navy); font-weight: 600; font-size: 0.92rem; border: 1px solid var(--mist); }
 div.tile { cursor: default; }
+
+/* Enquiry form: LeadConnector embed. form_embed.js sets the iframe height to fit the form,
+   so the container must not impose a height of its own. */
+.book__embed { margin-top: 28px; }
+.book__embed iframe { display: block; width: 100%; min-height: 0; }
+.book__call { margin-top: 18px; color: var(--muted); }
+.book__form { display: flex; flex-direction: column; }
