@@ -892,3 +892,6 @@ div.tile { cursor: default; }
 
 /* Intro and conditions share a background, so do not double the section spacing between them */
 .intro + .cond { padding-top: 0; }
+
+/* Contact link target: land on the form heading, clear of the sticky header */
+#enquiry { scroll-margin-top: 20px; }
