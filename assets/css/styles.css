@@ -313,8 +313,6 @@ address { font-style: normal; }
 @media (max-width: 820px) {
   .hero { min-height: 0; display: block; background: var(--navy-deep); }
   .hero__media { position: relative; height: 58svh; min-height: 340px; }
-  .hero__media video { display: none; }
-  .hero__media img { display: block; }
   .hero__shade { inset: auto 0 auto 0; top: 0; height: 58svh; min-height: 340px; background: linear-gradient(180deg, rgba(15,35,64,.45) 0%, rgba(15,35,64,0) 30%, rgba(15,35,64,0) 55%, rgba(15,35,64,.85) 85%, #0f2340 100%); z-index: 0; }
   .hero__inner { padding-top: 0; margin-top: -90px; position: relative; z-index: 1; padding-bottom: 56px; }
   .hero__scroll { display: none; }
@@ -736,7 +734,7 @@ address { font-style: normal; }
 .book__submit small { color: var(--muted); }
 .book__done { padding: 30px; border-radius: var(--r-lg); background: var(--grad-sage); color: var(--navy); margin-top: 30px; }
 .book__done h3 { font-family: var(--display); font-size: 1.6rem; }
-@media (max-width: 960px) { .book__shell { grid-template-columns: 1fr; } .book__media { min-height: 420px; } }
+@media (max-width: 960px) { .book__shell { grid-template-columns: 1fr; } .book__media { min-height: 560px; } }
 @media (max-width: 560px) { .fgrid { grid-template-columns: 1fr; } .book__media { padding: 28px; } }
 
 /* ==========================================================
@@ -776,11 +774,29 @@ address { font-style: normal; }
 /* Grid children must be allowed to shrink below their content width */
 .intro__grid > *, .treat__grid > *, .why__grid > *, .ins__grid > *, .fees__grid > *, .faq__grid > *, .visit__grid > *, .book__shell > *, .team__stage > *, .cond__head > * { min-width: 0; }
 
-.book__media > img { object-position: 30% center; }
+.book__media > img { object-position: center 35%; }
 @media (max-width: 560px) {
   .hero__badges { gap: 10px; }
   .gbadge, .cqcbadge { padding: 10px 14px 10px 10px; border-radius: 16px; }
   .gbadge__g { width: 38px; height: 38px; }
   .gbadge__score { font-size: 1.1rem; }
   .cqcbadge img { width: 96px; }
+}
+
+/* Reduced motion: show the still poster instead of the hero video */
+@media (prefers-reduced-motion: reduce) {
+  .hero__media video { display: none; }
+  .hero__media img { display: block; }
+}
+
+/* Mobile: hide the floating "24 consultants" card in the intro collage */
+@media (max-width: 820px) { .intro__chip { display: none; } }
+
+/* Mobile before/after: let the track bleed to the screen edge so the next case peeks in */
+@media (max-width: 640px) {
+  .ba__viewport { margin-right: calc(var(--gutter) * -1); }
+  .ba__track { gap: 16px; }
+  .bacase { flex-basis: 80%; }
+  .ph small { display: none; }
+  .ph { padding: 20px 20px 26px; }
 }

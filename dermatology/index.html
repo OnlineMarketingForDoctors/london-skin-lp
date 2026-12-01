@@ -13,8 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@500;600;700&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="preload" as="image" href="/assets/img/hero-poster.webp" fetchpriority="high" media="(min-width: 821px)" />
-  <link rel="preload" as="image" href="/assets/img/photos/dermatoscope-face-sm.webp" fetchpriority="high" media="(max-width: 820px)" />
+  <link rel="preload" as="image" href="/assets/img/hero-poster.webp" fetchpriority="high" />
   <link rel="stylesheet" href="/assets/css/styles.css" />
 </head>
 <body>
@@ -76,10 +75,8 @@
 <!-- ================= HERO ================= -->
 <section class="hero" id="top" aria-labelledby="hero-title">
   <div class="hero__media">
-    <video autoplay muted loop playsinline preload="metadata" poster="/assets/img/hero-poster.webp" aria-hidden="true" data-hero-video>
-      <source src="/assets/video/hero.mp4" type="video/mp4" media="(min-width: 821px)" />
-    </video>
-    <img src="/assets/img/photos/dermatoscope-face-sm.webp" alt="A consultant dermatologist examining a patient's facial skin through a dermatoscope" width="800" height="533" />
+    <video autoplay muted loop playsinline preload="metadata" poster="/assets/img/hero-poster.webp" aria-hidden="true" data-hero-video data-src-desktop="/assets/video/hero.mp4" data-src-mobile="/assets/video/hero-mobile.mp4"></video>
+    <img src="/assets/img/hero-poster.webp" alt="" width="1600" height="700" />
   </div>
   <div class="hero__shade" aria-hidden="true"></div>
   <div class="wrap hero__inner">
@@ -1011,7 +1008,7 @@
   <div class="wrap">
     <div class="book__shell reveal">
       <div class="book__media">
-        <img src="/assets/img/photos/checkin.webp" alt="A patient checking in at the clinic reception" width="1600" height="1066" loading="lazy" />
+        <img src="/assets/img/ai/booking-call.webp" alt="A woman smiling as she phones to book an appointment from a clinic armchair" width="1400" height="1738" loading="lazy" />
         <h3 class="h3" style="color: var(--white)">Speak to our team today</h3>
         <ul>
           <li><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>No GP referral needed for self-paying patients</li>

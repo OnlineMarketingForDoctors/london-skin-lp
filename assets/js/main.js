@@ -39,11 +39,22 @@
   }, { rootMargin: '-45% 0px -50% 0px' });
   sections.forEach((s) => navIO.observe(s));
 
-  /* ---------- Hero video: only load on larger screens ---------- */
+  /* ---------- Hero video: lighter file on small screens ---------- */
   const hv = $('[data-hero-video]');
   if (hv) {
-    const mq = window.matchMedia('(min-width: 821px)');
-    if (!mq.matches || reduce) { hv.removeAttribute('autoplay'); hv.pause(); hv.preload = 'none'; }
+    if (reduce) { hv.removeAttribute('autoplay'); hv.preload = 'none'; }
+    else {
+      const mq = window.matchMedia('(min-width: 821px)');
+      const pick = () => {
+        const src = mq.matches ? hv.dataset.srcDesktop : hv.dataset.srcMobile;
+        if (hv.getAttribute('src') === src) return;
+        hv.src = src;
+        hv.muted = true;
+        const p = hv.play(); if (p && p.catch) p.catch(() => {});
+      };
+      pick();
+      mq.addEventListener('change', pick);
+    }
   }
 
   /* ---------- Reveal on scroll ---------- */
