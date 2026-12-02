@@ -18,7 +18,7 @@ TREATMENTS = [
     ('Cryotherapy', 'Liquid nitrogen freezing for warts, seborrhoeic keratoses and pre-cancerous sun damage, usually completed in minutes.', f'{P}/cryo.webp', f'{P}/cryo-smile-sm.webp', 'A dermatologist treating a patient with cryotherapy'),
     ('Phototherapy', 'Narrowband UVB light treatment in our full-body cabinet for psoriasis, eczema, vitiligo and other inflammatory skin conditions.', f'{P}/phototherapy-booth.webp', f'{A}/psoriasis-sm.webp', 'A patient in the phototherapy cabinet'),
     ('Photodynamic therapy', 'A light-based treatment for actinic keratoses and some superficial skin cancers, without surgery.', f'{P}/phototherapy-laser.webp', f'{A}/skin-macro-sm.webp', 'A clinician delivering light treatment to a patient’s arm'),
-    ('Acne treatment', 'Personalised treatment plans for adult and hormonal acne, with light-based options and advice to reduce scarring.', f'{A}/acne-mirror.webp', f'{A}/blog-hormonal-acne.webp', 'A woman checking her skin in a mirror'),
+    ('Acne treatment', 'Specialist care for adult and hormonal acne, with light-based options and advice to reduce scarring.', f'{A}/acne-mirror.webp', f'{A}/blog-hormonal-acne.webp', 'A woman checking her skin in a mirror'),
     ('Patch and allergy testing', 'Patch testing identifies the triggers behind contact dermatitis, so you know exactly what to avoid.', f'{P}/skin-exam-arm.webp', f'{A}/urticaria-sm.webp', 'A dermatologist examining a patient’s forearm'),
 ]
 
@@ -35,9 +35,9 @@ FAQS = [
     ('What happens during a dermatologist consultation?',
      'Your dermatologist reviews your medical history, asks about your symptoms and examines your skin. They may suggest tests such as swabs, blood tests or a skin biopsy. Most patients leave with a diagnosis or a clear plan, and are invited back to check how treatment is working.', None),
     ('Can I have a procedure on the same day as my consultation?',
-     'Procedures are usually booked on a separate day. This gives you time to consider the information, and many insurers need a medical report before they approve a procedure.', None),
+     'Procedures are usually booked on a separate day. This gives you time to consider the information first, and many insurers need a medical report before they approve a procedure. However, if you are travelling from far, let us know when you book your appointment and we will do our best to accommodate you.', None),
     ('Do you offer video consultations?',
-     'Yes. Many of our dermatologists offer remote video consultations as well as face to face appointments at our clinic beside Holborn station.', None),
+     'Yes. Many of our dermatologists offer remote video consultations as well as face to face appointments at our clinic beside Holborn station. For hair loss or scalp conditions we will need to see you in clinic so the dermatologist can examine your scalp and take photographs. For skin cancer or moles we do require you to be seen in person at the clinic for assessment.', None),
     ('I am looking for a dermatologist near me. Where are you?',
      'We are at 233 High Holborn, a one-minute walk from Holborn station, which makes us easy to reach from the City, the West End and anywhere on the Central or Piccadilly lines.', ('Get directions', 'https://www.google.com/maps/dir/?api=1&destination=233+High+Holborn+London+WC1V+7DN')),
 ]

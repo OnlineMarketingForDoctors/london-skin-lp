@@ -58,7 +58,7 @@ TREATMENTS = [
     ('Patch and allergy testing', 'Testing finds the triggers behind contact dermatitis and allergic rashes, so you know exactly what to avoid at home and at school.', f'{A}/q-patch-test.webp', f'{A}/q-child-hives-sm.webp', 'A dermatologist placing patch test strips on a boy’s back while his mother holds his hand'),
     ('Warts and molluscum treatment', 'Many cases clear on their own. When they spread or cause discomfort, we offer gentle options such as cryotherapy.', f'{A}/p-warts.webp', f'{A}/p-molluscum-sm.webp', 'A child’s hand resting in a parent’s palm'),
     ('Birthmarks and haemangiomas', 'Early assessment of infantile haemangiomas and other birthmarks, with treatment and close monitoring when it is needed.', f'{A}/p-haemangioma.webp', f'{P}/baby-exam-sm.webp', 'A smiling baby lying on a blanket'),
-    ('Teenage acne treatment', 'Treatment plans for teenage acne, started early to clear breakouts and reduce the risk of scarring.', f'{A}/p-teen-acne.webp', f'{A}/q-teen-exam-sm.webp', 'A teenage boy looking at his phone'),
+    ('Teenage acne treatment', 'Specialist care for teenage acne, started early to clear breakouts and reduce the risk of scarring.', f'{A}/p-teen-acne.webp', f'{A}/q-teen-exam-sm.webp', 'A teenage boy looking at his phone'),
     ('Hair loss and scalp conditions', 'Diagnosis and treatment for alopecia areata, scalp ringworm and flaky scalp, by dermatologists who specialise in hair.', f'{A}/p-alopecia.webp', f'{P}/child-scope-sm.webp', 'A mother gently parting her daughter’s hair'),
     ('Skin biopsy and minor procedures', 'When a sample or removal is needed, it is carried out under local anaesthetic in our own treatment rooms, with a calm, unhurried approach.', f'{P}/surgery-room.webp', f'{A}/pathology-sm.webp', 'The clinic’s treatment room'),
 ]
@@ -77,7 +77,7 @@ FAQS = [
     ('Can you bill our family health insurance?',
      'Yes. If your child is covered by one of our approved insurers, we bill them directly with a valid membership number and authorisation code. Without an authorisation code, you pay on the day and we give you an itemised invoice to claim back.', None),
     ('Do you offer video consultations for children?',
-     'Yes. Many of our dermatologists offer video consultations, which can work well for follow-ups. A face to face visit is best when your child’s skin needs a close examination.', None),
+     'Yes. Many of our dermatologists offer video consultations, which can work well for follow-ups. For hair loss or scalp conditions we will need to see your child in clinic so the dermatologist can examine the scalp and take photographs. For moles we do require your child to be seen in person at the clinic for assessment.', None),
     ('I am looking for a paediatric dermatologist near me. Where are you?',
      'We are at 233 High Holborn, a one-minute walk from Holborn station, which makes us easy to reach from across London on the Central and Piccadilly lines.', ('Get directions', 'https://www.google.com/maps/dir/?api=1&destination=233+High+Holborn+London+WC1V+7DN')),
 ]
