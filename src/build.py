@@ -22,7 +22,7 @@ PAGES = [dermatology, paediatric]
 
 OLD = 'https://thelondonskinandhairclinic.com'
 # Online booking (Pabau). Every booking button on every page links here.
-BOOKING_URL = 'https://booking.pabau.com/LSAH/online-bookings/3733d0b3-6043-4146-83eb-f061dca430ac/service?category=88152'
+BOOKING_URL = 'https://booking.pabau.com/LSAH/online-bookings/854d08db-df90-4782-8fd1-220d3dfe03a6/service?location_id=3721'
 e = html.escape
 
 GLOGO = (SRC / 'data' / 'glogo.svg').read_text().strip()
