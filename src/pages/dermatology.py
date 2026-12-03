@@ -1,5 +1,8 @@
 """Adult dermatology landing page: /dermatology/"""
 SLUG = 'dermatology'
+
+# Pabau booking link for this page (overrides the shared BOOKING_URL in src/build.py)
+BOOKING_URL = 'https://booking.pabau.com/LSAH/online-bookings/d4be00b0-5df7-4df9-a1e5-a94ffbad6993/service?location_id=3721'
 OLD = 'https://thelondonskinandhairclinic.com'
 
 # Google reviews to show, in order (names from src/data/reviews.json)

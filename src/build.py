@@ -21,7 +21,7 @@ from pages import dermatology, paediatric  # noqa: E402
 PAGES = [dermatology, paediatric]
 
 OLD = 'https://thelondonskinandhairclinic.com'
-# Online booking (Pabau). Every booking button on every page links here.
+# Online booking (Pabau). Default for every booking button; a page module can override it with BOOKING_URL.
 BOOKING_URL = 'https://booking.pabau.com/LSAH/online-bookings/854d08db-df90-4782-8fd1-220d3dfe03a6/service?location_id=3721'
 e = html.escape
 
@@ -131,7 +131,8 @@ def build(page):
     }.items():
         assert key in out, f'{page.SLUG}: {key} missing from template'
         out = out.replace(key, val)
-    out = out.replace('<!--BOOKING-->', html.escape(BOOKING_URL))
+    # A page can set its own BOOKING_URL in src/pages/<module>.py; otherwise the shared one is used
+    out = out.replace('<!--BOOKING-->', html.escape(getattr(page, 'BOOKING_URL', BOOKING_URL)))
     assert '<!--BOOKING-->' not in out and 'href="#book"' not in out, f'{page.SLUG}: booking link left over'
     assert '<!--' + 'REVIEWS' not in out
     assert 'thelondonskinandhairclinic.com' not in out, f'{page.SLUG}: link to the main website found'
